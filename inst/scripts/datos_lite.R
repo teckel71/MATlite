@@ -9,6 +9,38 @@ rm(list = ls())
 # Cargando el paquete de la asignatura
 library(MATlite)
 
+## OBJETOS ---------------------------------------------------------------------
+
+# Vectores
+x <- c(1,3,5,8)
+x
+genero <- c("Mujer","Hombre")
+genero
+Z <- c(1,2,NA,2,8)
+x[3]
+
+# Data frames
+Peso <- c(68,75,88)
+Altura <- c(1.6,1.8,1.9)
+Cl.ojos <- c("azules","marrones","marrones")
+datos <- data.frame(Peso, Altura, Cl.ojos)
+datos
+datos$Peso
+nrow(datos)
+ncol(datos)
+
+# Factores
+Cl.ojosF <- factor(Cl.ojos)
+Cl.ojosF
+
+# Listas
+mi_lista <- list(
+  nombre = "María",
+  edad = 21,
+  notas = c(8.5, 9.0, 7.2)
+)
+mi_lista$notas
+
 ## DATOS -----------------------------------------------------------------------
 
 # Importando datos desde Excel (hoja "Datos"; "n.d." se lee como NA)

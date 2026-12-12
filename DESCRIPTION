@@ -1,6 +1,6 @@
 Package: MATlite
 Title: Funciones Simplificadas para el Libro R-Stars Lite
-Version: 0.2.3
+Version: 0.2.4
 Authors@R:
     person("Miguel Ángel", "Tarancón",
            email = "MiguelAngel.Tarancon@uclm.es",
@@ -23,7 +23,7 @@ BugReports: https://github.com/teckel71/MATlite/issues
 Depends:
     R (>= 4.1.0)
 Imports:
-    MATrstars,
+    MATrstars (>= 0.0.0.9012),
     dplyr,
     factoextra,
     GGally,

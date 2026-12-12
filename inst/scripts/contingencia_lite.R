@@ -11,10 +11,12 @@ library(MATlite)
 
 ## DATOS -----------------------------------------------------------------------
 
+# Importando datos y seleccionando los atributos del análisis
 interestelar_300 <- lite_importa("interestelar_300.xlsx")
 seleccion <- interestelar_300 %>% select(GALAXIA, FJUR, EFLO)
 lite_resumen(seleccion)
 
+# Valores ausentes
 seleccion <- lite_na(seleccion, accion = "eliminar",
                      titulo    = "Tablas de contingencia.",
                      subtitulo = "Transporte de mercancías interestelar")
@@ -49,10 +51,10 @@ fjur_eflo <- lite_contingencia(seleccion, FJUR, EFLO,
                                subtitulo = "Empresas TMI")
 fjur_eflo                  # todo junto
 
-fjur_eflo$tabla
-fjur_eflo$mosaico
-fjur_eflo$chi2
-fjur_eflo$asociacion
-fjur_eflo$medidas
+fjur_eflo$tabla            # tabla de contingencia
+fjur_eflo$mosaico          # gráfico de mosaico
+fjur_eflo$chi2             # contraste de independencia
+fjur_eflo$asociacion       # gráfico de asociación
+fjur_eflo$medidas          # medidas de asociación
 
 # Fin del script :)

@@ -12,9 +12,11 @@ library(MATlite)
 
 ## 1. DATOS --------------------------------------------------------------------
 
+# Importando datos desde Excel
 LICENCIAS <- lite_importa("licencias_100.xlsx")
 lite_resumen(LICENCIAS)
 
+# Valores ausentes
 LICENCIAS <- lite_na(LICENCIAS, accion = "eliminar",
                      titulo    = "Modelo logit binomial.",
                      subtitulo = "Licencias de operación - Ruta Coruscant–Arrakis")
@@ -27,7 +29,13 @@ LICENCIAS <- lite_factor(LICENCIAS, LICENCIA)   # 0 = denegada, 1 = concedida
 
 descriptivo <- lite_logit_descriptivo(LICENCIAS, LICENCIA,
                                       etiquetas = c("0" = "Denegada", "1" = "Concedida"))
-descriptivo
+descriptivo                          # todo junto
+
+descriptivo$dependiente              # concedidas y denegadas
+descriptivo$cruzadas                 # tablas cruzadas (EFLO y GALAXIA)
+descriptivo$graficos_categoricas     # gráficos de las variables categóricas
+descriptivo$medias                   # medias por grupo
+descriptivo$graficos_metricas        # gráficos de medias
 
 ## 3. MUESTRA DE ESTIMACIÓN Y MUESTRA DE TEST ---------------------------------
 
@@ -53,13 +61,15 @@ completo$confusion_test    # capacidad predictiva en la muestra de test
 
 ## 5. SIMULACIÓN DE ESCENARIOS ------------------------------------------------
 
-lite_logit_escenarios(completo, "escenarios_logit_rstars.xlsx")
+escenarios <- lite_logit_escenarios(completo, "escenarios_logit_rstars.xlsx")
+escenarios$tabla
 
 ## 6. SELECCIÓN AUTOMÁTICA DE VARIABLES ---------------------------------------
 
 reducido <- lite_logit_seleccion(completo)
-reducido                   # modelo reducido y comparación con el completo
+reducido                   # todo junto
 
-reducido$comparacion
+reducido$coeficientes      # coeficientes del modelo reducido
+reducido$comparacion       # modelo completo frente a reducido
 
 # Fin del script :)

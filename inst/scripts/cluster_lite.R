@@ -9,6 +9,8 @@ rm(list = ls())
 # Cargando el paquete de la asignatura
 library(MATlite)
 
+## DATOS -----------------------------------------------------------------------
+
 # Importando datos y seleccionando las variables clasificadoras
 interestelar_25 <- lite_importa("interestelar_25.xlsx")
 seleccion <- interestelar_25 %>% select(IDIVERSE, IFIDE, IDIG)
@@ -22,11 +24,17 @@ lite_outliers(seleccion,
               titulo    = "DISTANCIA DE MAHALANOBIS",
               subtitulo = "IDIVERSE, IFIDE, IDIG. Empresas TMI.")
 
-# Fase 1. Exploración: distancias, dendrograma y número de grupos sugerido
-exploracion <- lite_cluster_ward(seleccion)
-exploracion
+## FASE 1. EXPLORACIÓN ---------------------------------------------------------
 
-# Fase 2. Resultados con el número de grupos decidido
+exploracion <- lite_cluster_ward(seleccion)
+exploracion                  # todo junto
+
+exploracion$distancias       # matriz de distancias
+exploracion$dendrograma      # dendrograma
+exploracion$silueta          # número de grupos sugerido (silueta)
+
+## FASE 2. RESULTADOS CON EL NÚMERO DE GRUPOS DECIDIDO -------------------------
+
 grupos <- lite_cluster_ward(seleccion, k = 5, subtitulo_graficos = "Empresas TMI.")
 grupos                       # todo junto
 

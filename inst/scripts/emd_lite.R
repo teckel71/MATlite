@@ -19,7 +19,7 @@ lite_resumen(PERCEPCION)
 ## EXPLORACIÓN Y NÚMERO DE DIMENSIONES -----------------------------------------
 
 exploracion <- lite_emd_dimensiones(PERCEPCION)
-exploracion
+exploracion                 # todo junto
 
 exploracion$tabla_perfiles  # valoraciones de cada compañía
 exploracion$perfiles        # perfiles (coordenadas paralelas)
@@ -44,7 +44,8 @@ mapa$biplot                 # mapa con los vectores de los atributos
 ## AMPLIACIÓN: SOLUCIÓN EN TRES DIMENSIONES -------------------------------------
 
 mapa3 <- lite_emd(PERCEPCION, ndim = 3)
-mapa3$correlaciones
-mapa3$mapas
+mapa3$ajuste                # Stress de la solución
+mapa3$correlaciones         # interpretación de las dimensiones
+mapa3$mapas                 # mapas por pares de dimensiones
 
 # Fin del script :)

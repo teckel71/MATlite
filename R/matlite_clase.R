@@ -53,6 +53,15 @@ print.matlite <- function(x, ...) {
 
 #' @export
 print.matlite_lista <- function(x, ...) {
+  # En una sesion interactiva, si la pieza es un conjunto de tablas (por
+  # ejemplo, grupos$composicion), se muestran todas juntas en una sola
+  # pagina del Viewer; si se imprimieran una a una, solo quedaria a la
+  # vista la ultima.
+  if (!lite_en_knit() && length(x) > 0 &&
+      all(vapply(x, es_tabla, logical(1)))) {
+    mostrar_tablas_juntas(unclass(x))
+    return(invisible(x))
+  }
   for (el in x) lite_mostrar(el)
   invisible(x)
 }
